@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rover Collective — Bespoke Land Rovers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1612;
+    --parchment: #f0ead8;
+    --parchment-dark: #e2d9c0;
+    --earth: #6b5744;
+    --rust: #9b4a2a;
+    --sage: #5a6b52;
+    --sand: #c4a882;
+    --gold: #b8922a;
+    --cream: #faf7f0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    background: var(--ink);
+    color: var(--parchment);
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.35;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 48px;
+    background: linear-gradient(to bottom, rgba(26,22,18,0.95), transparent);
+    transition: background 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(26,22,18,0.97);
+    border-bottom: 1px solid rgba(196,168,130,0.12);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 300; letter-spacing: 0.12em;
+    color: var(--parchment); text-decoration: none; text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--parchment); text-decoration: none;
+    opacity: 0.7; transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-cta {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink); background: var(--sand);
+    padding: 10px 24px; text-decoration: none; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; position: relative;
+    display: flex; align-items: flex-end; overflow: hidden;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    background-image: url('https://overlandprojects.com/cdn/shop/articles/BLOG_1_2048x2048.jpg?v=1720821220');
+    background-size: cover; background-position: center 35%;
+    opacity: 0.3; mix-blend-mode: luminosity;
+  }
+  .hero-grad {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(10,8,6,0.88) 0%, rgba(26,22,18,0.55) 50%, rgba(26,22,18,0.25) 100%);
+  }
+  .hero-vig {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 15% 75%, transparent 25%, rgba(10,8,6,0.75) 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(196,168,130,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(196,168,130,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .hero-badge {
+    position: absolute; right: 80px; top: 50%; transform: translateY(-50%);
+    width: 140px; height: 140px;
+    opacity: 0; animation: fadeIn 1.2s 1.2s forwards, spinB 40s linear infinite;
+  }
+  @keyframes spinB { to { transform: translateY(-50%) rotate(360deg); } }
+  .hero-content {
+    position: relative; z-index: 2; padding: 0 48px 100px; max-width: 860px;
+  }
+  .hero-eyebrow {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 32px;
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .hero-eyebrow::before { content: '──'; opacity: 0.5; }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 108px); font-weight: 300; line-height: 0.93;
+    color: var(--parchment); margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero h1 em { font-style: italic; color: var(--sand); }
+  .hero-sub {
+    font-size: 16px; line-height: 1.8; color: rgba(240,234,216,0.65);
+    max-width: 480px; margin-bottom: 52px;
+    opacity: 0; animation: fadeUp 0.9s 0.7s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 24px; align-items: center;
+    opacity: 0; animation: fadeUp 0.9s 0.9s forwards;
+  }
+  .btn-primary {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink); background: var(--sand); padding: 16px 36px;
+    text-decoration: none; display: inline-block; transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-1px); }
+  .btn-ghost {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--parchment); text-decoration: none; opacity: 0.6;
+    border-bottom: 1px solid rgba(240,234,216,0.3); padding-bottom: 2px; transition: opacity 0.2s;
+  }
+  .btn-ghost:hover { opacity: 1; }
+  .scroll-hint {
+    position: absolute; bottom: 40px; right: 48px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0; animation: fadeIn 1s 1.5s forwards;
+  }
+  .scroll-hint span {
+    font-family: 'Josefin Sans', sans-serif; font-size: 10px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--sand); writing-mode: vertical-rl; opacity: 0.5;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--sand), transparent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* GALLERY STRIP */
+  .gallery-strip {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    height: 340px; gap: 2px;
+  }
+  .strip-cell { overflow: hidden; position: relative; cursor: pointer; }
+  .strip-cell img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: sepia(12%) contrast(1.05) brightness(0.82);
+    transition: transform 0.6s, filter 0.4s;
+  }
+  .strip-cell:hover img { transform: scale(1.07); filter: sepia(0%) contrast(1.1) brightness(0.98); }
+  .strip-cell::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,22,18,0.6) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .strip-label {
+    position: absolute; bottom: 14px; left: 16px; right: 16px; z-index: 1;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgba(240,234,216,0.55);
+  }
+
+  /* MANIFESTO */
+  .manifesto {
+    background: var(--earth); padding: 80px 48px;
+    display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: center;
+  }
+  .manifesto-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--parchment); opacity: 0.5;
+  }
+  .manifesto-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 36px); font-weight: 300; line-height: 1.5;
+    color: var(--parchment); font-style: italic;
+  }
+  .manifesto-text strong { font-style: normal; font-weight: 600; color: var(--parchment-dark); }
+
+  /* SHARED */
+  section { padding: 120px 48px; }
+  .section-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--gold); opacity: 0.4;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 64px); font-weight: 300; line-height: 1.1; margin-bottom: 24px;
+  }
+
+  /* HOW IT WORKS */
+  .how-it-works { background: var(--cream); color: var(--ink); }
+  .how-it-works .section-label { color: var(--rust); }
+  .how-it-works .section-label::after { background: var(--rust); }
+  .hiw-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    margin-top: 72px; border-top: 1px solid rgba(26,22,18,0.12);
+  }
+  .hiw-step {
+    padding: 48px 40px 48px 0; border-right: 1px solid rgba(26,22,18,0.1);
+    transition: background 0.3s;
+  }
+  .hiw-step:last-child { border-right: none; padding-right: 0; }
+  .hiw-step:not(:first-child) { padding-left: 40px; }
+  .hiw-step:hover { background: rgba(196,168,130,0.06); }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px; font-weight: 300; line-height: 1;
+    color: rgba(26,22,18,0.07); margin-bottom: 24px; display: block;
+  }
+  .step-icon { font-size: 28px; margin-bottom: 20px; display: block; }
+  .step-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 16px;
+  }
+  .step-desc { font-size: 14px; line-height: 1.8; color: rgba(26,22,18,0.7); }
+
+  /* COLLECTION */
+  .collection { background: var(--ink); }
+  .collection-intro {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-bottom: 80px; align-items: end;
+  }
+  .collection-desc { font-size: 16px; line-height: 1.9; color: rgba(240,234,216,0.6); }
+  .collection-stat-row { display: flex; gap: 48px; justify-content: flex-end; }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 300; color: var(--sand); line-height: 1; display: block;
+  }
+  .stat-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(240,234,216,0.35);
+  }
+  .vehicles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .vehicle-card {
+    background: rgba(255,255,255,0.025); position: relative;
+    overflow: hidden; cursor: pointer; transition: background 0.3s;
+  }
+  .vehicle-card:hover { background: rgba(255,255,255,0.05); }
+  .vehicle-card:first-child { grid-column: span 2; }
+  .v-photo { overflow: hidden; position: relative; height: 320px; }
+  .vehicle-card:first-child .v-photo { height: 420px; }
+  .v-photo img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: sepia(15%) contrast(1.05) brightness(0.68);
+    transition: transform 0.6s, filter 0.5s;
+  }
+  .vehicle-card:hover .v-photo img { transform: scale(1.04); filter: sepia(4%) contrast(1.08) brightness(0.85); }
+  .v-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 30%, rgba(26,22,18,0.82) 100%);
+  }
+  .v-tag {
+    position: absolute; top: 18px; left: 18px;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgba(240,234,216,0.55); background: rgba(26,22,18,0.55);
+    padding: 5px 10px; border: 1px solid rgba(196,168,130,0.18);
+  }
+  .v-info { padding: 26px 30px 34px; border-top: 1px solid rgba(196,168,130,0.07); }
+  .v-platform {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .v-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 400; color: var(--parchment); margin-bottom: 10px;
+  }
+  .v-desc { font-size: 13px; line-height: 1.8; color: rgba(240,234,216,0.44); margin-bottom: 18px; }
+  .v-from { font-family: 'Josefin Sans', sans-serif; font-size: 11px; letter-spacing: 0.1em; color: var(--sand); }
+  .v-from span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 300; margin-left: 8px;
+  }
+
+  /* PHOTO INTERLUDE */
+  .photo-interlude { display: grid; grid-template-columns: 1fr 1fr 1fr; height: 420px; gap: 2px; }
+  .pi-cell { overflow: hidden; position: relative; }
+  .pi-cell img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: sepia(10%) contrast(1.06); transition: transform 0.7s;
+  }
+  .pi-cell:hover img { transform: scale(1.05); }
+  .pi-cap {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 18px 22px;
+    background: linear-gradient(to top, rgba(26,22,18,0.88) 0%, transparent 100%);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(240,234,216,0.5);
+  }
+
+  /* PROVENANCE */
+  .provenance { background: var(--parchment); color: var(--ink); }
+  .provenance .section-label { color: var(--earth); }
+  .provenance .section-label::after { background: var(--earth); }
+  .prov-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 64px; }
+  .prov-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 4vw, 48px); font-weight: 300; line-height: 1.15; margin-bottom: 28px;
+  }
+  .prov-body { font-size: 15px; line-height: 1.9; color: rgba(26,22,18,0.65); margin-bottom: 20px; }
+  .prov-list { list-style: none; margin-top: 36px; }
+  .prov-list li {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 18px 0; border-bottom: 1px solid rgba(26,22,18,0.1);
+    font-size: 14px; line-height: 1.7; color: rgba(26,22,18,0.75);
+  }
+  .prov-list li:first-child { border-top: 1px solid rgba(26,22,18,0.1); }
+  .fi { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .ft strong {
+    display: block; font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ink); margin-bottom: 4px;
+  }
+
+  /* Build photo grid */
+  .build-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .bp { overflow: hidden; position: relative; aspect-ratio: 4/3; }
+  .bp.wide { grid-column: span 2; aspect-ratio: 16/7; }
+  .bp img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: sepia(8%) contrast(1.06); transition: transform 0.5s;
+  }
+  .bp:hover img { transform: scale(1.04); }
+  .bp-src {
+    position: absolute; bottom: 10px; right: 12px;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(26,22,18,0.38);
+  }
+
+  /* FOUNDERS */
+  .founders { background: #0f0d0a; color: var(--parchment); }
+  .founders-intro { max-width: 600px; margin-bottom: 72px; }
+  .founders-intro p { font-size: 16px; line-height: 1.9; color: rgba(240,234,216,0.52); margin-top: 24px; }
+  .founders-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .founder-card {
+    background: rgba(255,255,255,0.02); overflow: hidden;
+    border-top: 2px solid transparent;
+  }
+  .founder-card.west { border-top-color: var(--rust); }
+  .founder-card.east { border-top-color: var(--sage); }
+  .founder-card.eu { border-top-color: #4a6b8a; }
+  .f-photo { height: 300px; overflow: hidden; position: relative; }
+  .f-photo img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: sepia(20%) contrast(1.05) brightness(0.75); transition: transform 0.5s, filter 0.4s;
+  }
+  .founder-card:hover .f-photo img { transform: scale(1.03); filter: sepia(8%) contrast(1.08) brightness(0.88); }
+  .f-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(15,13,10,0.92) 100%);
+  }
+  .f-body { padding: 30px 36px 40px; }
+  .f-tag {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    margin-bottom: 18px; display: inline-block; padding: 5px 12px;
+  }
+  .west .f-tag { background: rgba(155,74,42,0.15); color: #c97a5a; }
+  .east .f-tag { background: rgba(90,107,82,0.15); color: #8aab82; }
+  .eu .f-tag { background: rgba(74,107,138,0.12); color: #8ab0c8; }
+  .f-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 400; color: var(--parchment); margin-bottom: 6px; line-height: 1.1;
+  }
+  .f-co {
+    font-family: 'Josefin Sans', sans-serif; font-size: 11px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--sand); opacity: 0.5; margin-bottom: 22px;
+  }
+  .f-bio { font-size: 14px; line-height: 1.85; color: rgba(240,234,216,0.46); margin-bottom: 26px; }
+  .f-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .f-tag-item {
+    font-family: 'Josefin Sans', sans-serif; font-size: 10px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 5px 12px; border: 1px solid rgba(196,168,130,0.17); color: rgba(240,234,216,0.42);
+  }
+
+  /* EU DELIVERY */
+  .eu-delivery { background: var(--sage); color: var(--parchment); }
+  .eu-inner { display: grid; grid-template-columns: 1fr 1fr; }
+  .eu-photo { position: relative; overflow: hidden; min-height: 560px; }
+  .eu-photo img {
+    width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; display: block;
+    filter: sepia(18%) contrast(1.05) brightness(0.72); transition: transform 0.8s;
+  }
+  .eu-delivery:hover .eu-photo img { transform: scale(1.03); }
+  .eu-photo-ov {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, transparent 55%, rgba(90,107,82,0.96) 100%);
+  }
+  .eu-content {
+    padding: 80px 64px; display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .eu-content::before {
+    content: 'SPAIN'; position: absolute; right: -30px; bottom: -10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 130px; font-weight: 300; color: rgba(255,255,255,0.04);
+    letter-spacing: 0.08em; white-space: nowrap; pointer-events: none;
+  }
+  .eu-content .section-label { color: rgba(240,234,216,0.52); }
+  .eu-content .section-label::after { background: rgba(240,234,216,0.32); }
+  .eu-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 4vw, 54px); font-weight: 300; line-height: 1.1; margin-bottom: 24px;
+  }
+  .eu-body { font-size: 15px; line-height: 1.9; color: rgba(240,234,216,0.68); margin-bottom: 36px; }
+  .eu-cards { display: flex; flex-direction: column; gap: 2px; margin-bottom: 40px; }
+  .eu-card {
+    background: rgba(255,255,255,0.07); padding: 20px 26px;
+    display: flex; gap: 18px; align-items: center; transition: background 0.2s;
+  }
+  .eu-card:hover { background: rgba(255,255,255,0.13); }
+  .eu-icon { font-size: 22px; flex-shrink: 0; }
+  .eu-card-name {
+    font-family: 'Josefin Sans', sans-serif; font-size: 12px;
+    font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 3px;
+  }
+  .eu-card-desc { font-size: 13px; color: rgba(240,234,216,0.5); line-height: 1.5; }
+
+  /* BOTTOM GALLERY */
+  .bottom-gallery {
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 260px 260px; gap: 2px;
+  }
+  .bg-cell { overflow: hidden; position: relative; }
+  .bg-cell:first-child { grid-column: span 2; grid-row: span 2; }
+  .bg-cell img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: sepia(10%) brightness(0.78) contrast(1.05); transition: transform 0.6s, filter 0.4s;
+  }
+  .bg-cell:hover img { transform: scale(1.05); filter: sepia(0%) brightness(0.94) contrast(1.08); }
+  .bg-label {
+    position: absolute; bottom: 14px; left: 18px;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(240,234,216,0.5); background: rgba(26,22,18,0.5); padding: 4px 10px;
+  }
+
+  /* MEMBERSHIP */
+  .membership { background: var(--parchment-dark); color: var(--ink); }
+  .membership .section-label { color: var(--earth); }
+  .membership .section-label::after { background: var(--earth); }
+  .mem-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; margin-top: 64px; }
+  .mem-card {
+    padding: 46px 38px; background: rgba(255,255,255,0.4);
+    border-bottom: 3px solid transparent; transition: background 0.3s, border-color 0.3s;
+  }
+  .mem-card:hover { background: rgba(255,255,255,0.72); border-bottom-color: var(--earth); }
+  .mem-card.feat { background: var(--ink); color: var(--parchment); border-bottom-color: var(--gold); }
+  .mem-card.feat:hover { background: #2a1f15; }
+  .mem-tier {
+    font-family: 'Josefin Sans', sans-serif; font-size: 10px;
+    letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 20px; color: var(--earth);
+  }
+  .mem-card.feat .mem-tier { color: var(--gold); }
+  .mem-name { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 400; margin-bottom: 8px; }
+  .mem-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px; font-weight: 300; line-height: 1; color: var(--earth); margin-bottom: 4px;
+  }
+  .mem-card.feat .mem-price { color: var(--sand); }
+  .mem-period {
+    font-family: 'Josefin Sans', sans-serif; font-size: 11px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(26,22,18,0.4); margin-bottom: 30px;
+  }
+  .mem-card.feat .mem-period { color: rgba(240,234,216,0.38); }
+  .mem-perks { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .mem-perks li {
+    font-size: 14px; line-height: 1.6; display: flex; gap: 12px; align-items: flex-start;
+    color: rgba(26,22,18,0.68);
+  }
+  .mem-card.feat .mem-perks li { color: rgba(240,234,216,0.6); }
+  .mem-perks li::before { content: '→'; color: var(--earth); flex-shrink: 0; font-size: 12px; margin-top: 2px; }
+  .mem-card.feat .mem-perks li::before { color: var(--gold); }
+  .mem-btn {
+    display: inline-block; margin-top: 32px;
+    font-family: 'Josefin Sans', sans-serif; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 28px; text-decoration: none;
+    background: var(--earth); color: var(--parchment); transition: background 0.2s;
+  }
+  .mem-btn:hover { background: var(--ink); }
+  .mem-card.feat .mem-btn { background: var(--gold); color: var(--ink); }
+  .mem-card.feat .mem-btn:hover { background: var(--sand); }
+
+  /* CONTACT */
+  .contact {
+    background: var(--ink); padding: 140px 48px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .contact::before {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(ellipse, rgba(107,87,68,0.16) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .contact-eye {
+    font-family: 'Josefin Sans', sans-serif; font-size: 10px;
+    letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 28px;
+  }
+  .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 6vw, 76px); font-weight: 300; line-height: 1.1;
+    margin: 0 auto 28px; max-width: 700px;
+  }
+  .contact-title em { font-style: italic; color: var(--sand); }
+  .contact-sub {
+    font-size: 16px; line-height: 1.8; color: rgba(240,234,216,0.5);
+    max-width: 480px; margin: 0 auto 52px;
+  }
+  .contact-form {
+    display: flex; gap: 0; max-width: 520px; margin: 0 auto 24px;
+  }
+  .contact-form input {
+    flex: 1; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(196,168,130,0.2); border-right: none;
+    padding: 16px 20px; font-family: 'Libre Baskerville', serif;
+    font-size: 14px; color: var(--parchment); outline: none; transition: border-color 0.2s;
+  }
+  .contact-form input::placeholder { color: rgba(240,234,216,0.3); }
+  .contact-form input:focus { border-color: rgba(196,168,130,0.5); }
+  .contact-form button {
+    background: var(--sand); border: none; padding: 16px 28px;
+    font-family: 'Josefin Sans', sans-serif; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); cursor: pointer; transition: background 0.2s;
+  }
+  .contact-form button:hover { background: var(--gold); }
+  .contact-note {
+    font-family: 'Josefin Sans', sans-serif; font-size: 10px;
+    letter-spacing: 0.15em; text-transform: uppercase; color: rgba(240,234,216,0.2);
+  }
+
+  /* FOOTER */
+  footer { background: #0a0806; padding: 60px 48px 40px; border-top: 1px solid rgba(196,168,130,0.07); }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+  .footer-brand .nav-logo { font-size: 20px; display: block; margin-bottom: 20px; }
+  .footer-tag { font-size: 13px; line-height: 1.8; color: rgba(240,234,216,0.28); max-width: 260px; }
+  .fc-title {
+    font-family: 'Josefin Sans', sans-serif; font-size: 10px;
+    letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; opacity: 0.62;
+  }
+  .fc-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .fc-links a { font-size: 13px; color: rgba(240,234,216,0.36); text-decoration: none; transition: color 0.2s; }
+  .fc-links a:hover { color: var(--parchment); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 32px; border-top: 1px solid rgba(196,168,130,0.06);
+  }
+  .footer-copy { font-family: 'Josefin Sans', sans-serif; font-size: 10px; letter-spacing: 0.12em; color: rgba(240,234,216,0.17); }
+  .footer-locs { font-family: 'Josefin Sans', sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(240,234,216,0.17); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+  @keyframes pulse { 0%,100% { opacity:0.4; } 50% { opacity:1; } }
+  .reveal { opacity:0; transform:translateY(32px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .rd1 { transition-delay: 0.1s; }
+  .rd2 { transition-delay: 0.2s; }
+  .rd3 { transition-delay: 0.3s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    nav { padding: 20px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .hero-content { padding: 0 24px 80px; }
+    .hero-badge { display: none; }
+    section { padding: 80px 24px; }
+    .manifesto { padding: 60px 24px; grid-template-columns: 1fr; gap: 24px; }
+    .hiw-grid { grid-template-columns: 1fr 1fr; }
+    .collection-intro { grid-template-columns: 1fr; gap: 40px; }
+    .collection-stat-row { justify-content: flex-start; }
+    .vehicles { grid-template-columns: 1fr; }
+    .vehicle-card:first-child { grid-column: span 1; }
+    .photo-interlude { grid-template-columns: 1fr 1fr; height: auto; }
+    .pi-cell { height: 260px; }
+    .prov-grid { grid-template-columns: 1fr; gap: 48px; }
+    .founders-grid { grid-template-columns: 1fr; }
+    .eu-inner { grid-template-columns: 1fr; }
+    .eu-photo { min-height: 340px; }
+    .gallery-strip { grid-template-columns: 1fr 1fr 1fr; height: 240px; }
+    .gallery-strip .strip-cell:nth-child(4),
+    .gallery-strip .strip-cell:nth-child(5) { display: none; }
+    .bottom-gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .bg-cell:first-child { grid-column: span 2; grid-row: span 1; height: 300px; }
+    .bg-cell { height: 200px; }
+    .mem-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .contact { padding: 100px 24px; }
+    footer { padding: 48px 24px 32px; }
+  }
+  @media (max-width: 640px) {
+    .hiw-grid { grid-template-columns: 1fr; }
+    .photo-interlude { grid-template-columns: 1fr; }
+    .build-photos { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .contact-form { flex-direction: column; }
+    .contact-form input { border-right: 1px solid rgba(196,168,130,0.2); border-bottom: none; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">Rover <span>Collective</span></a>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#provenance">Provenance</a></li>
+    <li><a href="#founders">Founders</a></li>
+    <li><a href="#europe">EU Delivery</a></li>
+    <li><a href="#membership">Membership</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Begin a Build</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-grad"></div>
+  <div class="hero-vig"></div>
+  <div class="hero-grid"></div>
+
+  <svg class="hero-badge" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="70" cy="70" r="65" fill="none" stroke="rgba(196,168,130,0.18)" stroke-width="1"/>
+    <text font-family="Josefin Sans,sans-serif" font-size="8" fill="rgba(196,168,130,0.42)" letter-spacing="3">
+      <textPath href="#cp">CALIFORNIA · VIRGINIA · SPAIN · EST. 2025 · </textPath>
+    </text>
+    <defs><path id="cp" d="M70,12 a58,58 0 1,1 -0.01,0"/></defs>
+    <circle cx="70" cy="70" r="4" fill="rgba(196,168,130,0.32)"/>
+    <line x1="70" y1="20" x2="70" y2="66" stroke="rgba(196,168,130,0.42)" stroke-width="1"/>
+    <line x1="70" y1="74" x2="70" y2="120" stroke="rgba(196,168,130,0.18)" stroke-width="0.5"/>
+    <polygon points="70,18 67,30 73,30" fill="rgba(196,168,130,0.52)"/>
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">West Coast · East Coast · Europe</p>
+    <h1>Built to <em>outlast</em><br>every road.</h1>
+    <p class="hero-sub">Three of the world's most respected Land Rover specialists. One shared standard. Bespoke restorations sourced across two continents, delivered with the care of a singular obsession.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Commission a Build</a>
+      <a href="#collection" class="btn-ghost">View the Collection</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- GALLERY STRIP — real images from all three partners -->
+<div class="gallery-strip">
+  <!-- Ramble Rovers: Barbour Racing Green D110 Wagon, outdoors landscape -->
+  <div class="strip-cell">
+    <img src="https://static.wixstatic.com/media/5aece9_4745713741d046ae918d2321e1e9ea2d~mv2.jpg/v1/fill/w_980,h_735,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Ramble%20Rovers%20Defender%20110_JPG.jpg" alt="Ramble Rovers Barbour Racing Green D110" loading="lazy">
+    <div class="strip-label">Ramble Rovers · Barbour D110</div>
+  </div>
+  <!-- Overland Projects: Engine article photography -->
+  <div class="strip-cell">
+    <img src="https://overlandprojects.com/cdn/shop/articles/ENGINE_SIZE_2048x2048.jpg?v=1721572110" alt="Overland Projects build" loading="lazy">
+    <div class="strip-label">Overland Projects · Build</div>
+  </div>
+  <!-- Ramble Rovers: Blue Ribbon D110 landscape -->
+  <div class="strip-cell">
+    <img src="https://static.wixstatic.com/media/5aece9_f4bc81ac0b8149ffaa522eb585e0826b~mv2.jpg/v1/fill/w_980,h_652,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/DSC_1048.jpg" alt="Ramble Rovers Blue Ribbon D110" loading="lazy">
+    <div class="strip-label">Ramble Rovers · Blue Ribbon D110</div>
+  </div>
+  <!-- Ramble Rovers: Heritage D110 with landscape -->
+  <div class="strip-cell">
+    <img src="https://static.wixstatic.com/media/5aece9_6706de24d57f45acbebbe9e8c8f29fc3~mv2.jpg/v1/fill/w_980,h_657,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Ramble%20Rovers.jpg" alt="Ramble Rovers Heritage" loading="lazy">
+    <div class="strip-label">Ramble Rovers · Heritage</div>
+  </div>
+  <!-- Ramble Rovers: another landscape D110 -->
+  <div class="strip-cell">
+    <img src="https://static.wixstatic.com/media/5aece9_cf865071c5514dd0b20772b473711693~mv2.jpeg/v1/fill/w_980,h_735,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Ramble%20Rovers.jpeg" alt="Ramble Rovers Defender landscape" loading="lazy">
+    <div class="strip-label">Ramble Rovers · D110</div>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<div class="manifesto">
+  <div class="manifesto-label">Our Belief</div>
+  <p class="manifesto-text">"A restored Land Rover is not a <strong>transaction</strong> — it is a <strong>provenance event</strong>. Every bolt tightened, every panel straightened, every mile of test track is the beginning of a story the owner will be telling for the rest of their life."</p>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="process">
+  <div class="section-label">The Process</div>
+  <h2 class="section-title">From vision<br>to road.</h2>
+  <div class="hiw-grid">
+    <div class="hiw-step reveal">
+      <span class="step-num">01</span>
+      <span class="step-icon">🧭</span>
+      <div class="step-title">Discovery Call</div>
+      <p class="step-desc">A one-hour conversation with our build team. We understand your use case, aesthetic sensibility, and what this vehicle needs to mean to you. No configurator — a real conversation.</p>
+    </div>
+    <div class="hiw-step reveal rd1">
+      <span class="step-num">02</span>
+      <span class="step-icon">🔍</span>
+      <div class="step-title">Vehicle Sourcing</div>
+      <p class="step-desc">We locate the right chassis — from Danny's West Coast inventory, Troy's East Coast Defender supply, or Andrés' curated European finds. We never start with the wrong truck.</p>
+    </div>
+    <div class="hiw-step reveal rd2">
+      <span class="step-num">03</span>
+      <span class="step-icon">🔧</span>
+      <div class="step-title">The Build</div>
+      <p class="step-desc">Frame-off restoration to a documented spec standard. Every replacement part catalogued. Every preserved original element noted. Build photos delivered weekly, every week.</p>
+    </div>
+    <div class="hiw-step reveal rd3">
+      <span class="step-num">04</span>
+      <span class="step-icon">🛣️</span>
+      <div class="step-title">Delivery & Legacy</div>
+      <p class="step-desc">500 documented test miles. A physical Build Book. White-glove delivery to your door — or collect in Spain and drive it home yourself.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+  <div class="collection-intro">
+    <div>
+      <div class="section-label">The Collection</div>
+      <h2 class="section-title" style="color:var(--parchment)">Three platforms.<br>One standard.</h2>
+    </div>
+    <div>
+      <p class="collection-desc">Each platform in the Rover Collective portfolio is treated as a distinct discipline. The team that builds your Range Rover Classic has spent years with nothing else.</p>
+      <div class="collection-stat-row">
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">Continents<br>of Sourcing</span></div>
+        <div class="stat"><span class="stat-num">12</span><span class="stat-label">Months avg.<br>Build Time</span></div>
+        <div class="stat"><span class="stat-num">500</span><span class="stat-label">Test Miles<br>Every Build</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vehicles">
+    <!-- RRC – large -->
+    <div class="vehicle-card reveal">
+      <div class="v-photo">
+        <!-- Ramble Rovers: Range Rover Classic LWB commission -->
+        <img src="https://static.wixstatic.com/media/5aece9_5e122e5038574da5beac7620fb65fe86~mv2.png/v1/fill/w_655,h_687,al_c,q_90,enc_avif,quality_auto/Ramble%20Rovers.png" alt="Range Rover Classic commission" loading="lazy">
+        <div class="v-overlay"></div>
+        <div class="v-tag">Range Rover Classic · Ramble Rovers</div>
+      </div>
+      <div class="v-info">
+        <div class="v-platform">Range Rover Classic · 1970–1996</div>
+        <div class="v-name">The Original. Reimagined.</div>
+        <p class="v-desc">The vehicle that invented the luxury SUV category, rebuilt to a standard it never reached from the factory. Danny's life's work — refined over a decade of obsessive iteration in California.</p>
+        <div class="v-from">From <span>$145,000</span></div>
+      </div>
+    </div>
+    <!-- Defender -->
+    <div class="vehicle-card reveal rd1">
+      <div class="v-photo">
+        <!-- Ramble Rovers: Graphite Cognac D110 soft top -->
+        <img src="https://static.wixstatic.com/media/5aece9_1ad38ac5c212454481411da11655e3ac~mv2.png/v1/fill/w_980,h_659,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Ramble%20Rovers.png" alt="Defender 110 commission" loading="lazy">
+        <div class="v-overlay"></div>
+        <div class="v-tag">D110 Soft Top · Ramble Rovers</div>
+      </div>
+      <div class="v-info">
+        <div class="v-platform">Land Rover Defender · D90 / D110</div>
+        <div class="v-name">The Icon, Hardened.</div>
+        <p class="v-desc">NAS and EU-sourced Defenders built to Troy's East Coast standard. Supply chain depth no single shop can match, combined with Danny's aesthetic authority.</p>
+        <div class="v-from">From <span>$130,000</span></div>
+      </div>
+    </div>
+    <!-- EU Exclusives -->
+    <div class="vehicle-card reveal">
+      <div class="v-photo">
+        <!-- Ramble Rovers: Beach Series III inspiration -->
+        <img src="https://static.wixstatic.com/media/5aece9_8bff38228bfd4756bc28e2a3973af58b~mv2.jpg/v1/fill/w_980,h_654,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/THOC.jpg" alt="Series Land Rover beach" loading="lazy">
+        <div class="v-overlay"></div>
+        <div class="v-tag">Series III 109 · Andrés / Spain</div>
+      </div>
+      <div class="v-info">
+        <div class="v-platform">European Exclusives · Series I–III</div>
+        <div class="v-name">Found in Europe.<br>Finished for you.</div>
+        <p class="v-desc">Vehicles never imported to North America. Ex-military Lightweights. Series trucks with genuine field history. Andrés finds them across Iberia and the UK. We build them for you.</p>
+        <div class="v-from">From <span>$95,000</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO INTERLUDE -->
+<div class="photo-interlude">
+  <div class="pi-cell">
+    <!-- Ramble Rovers: Guinness D110 soft top outdoors portrait -->
+    <img src="https://static.wixstatic.com/media/5aece9_35088a592df14e76928457a913dae763~mv2.jpg/v1/fill/w_980,h_1307,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Ramble%20Rovers%20Defender%20110_JPG.jpg" alt="Ramble Rovers Guinness D110" loading="lazy">
+    <div class="pi-cap">Ramble Rovers · Guinness Commission D110</div>
+  </div>
+  <div class="pi-cell">
+    <!-- Overland Projects: Performance vs Longevity article photo -->
+    <img src="https://overlandprojects.com/cdn/shop/articles/PERFOMANCE_V_LONGEVITY_80d45567-6c78-4a4c-89b9-ae2b1df6c53c_2048x2048.jpg?v=1734238555" alt="Overland Projects engine detail" loading="lazy">
+    <div class="pi-cap">Overland Projects · Build Detail</div>
+  </div>
+  <div class="pi-cell">
+    <!-- Ramble Rovers: Pangea 90 soft top portrait -->
+    <img src="https://static.wixstatic.com/media/5aece9_23bd559947e543b1b39fad090f0fa67e~mv2.jpg/v1/fill/w_980,h_1470,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Ramble%20Rovers.jpg" alt="Ramble Rovers Pangea D90" loading="lazy">
+    <div class="pi-cap">Ramble Rovers · Pangea D90 Soft Top</div>
+  </div>
+</div>
+
+<!-- PROVENANCE -->
+<section class="provenance" id="provenance">
+  <div class="section-label">Provenance</div>
+  <div class="prov-grid">
+    <div class="reveal">
+      <h2 class="prov-title">Every build has a story.<br>We document all of it.</h2>
+      <p class="prov-body">The restoration market is full of beautiful trucks with unknown histories. We believe provenance is the single most important factor in long-term ownership satisfaction — and in resale value.</p>
+      <p class="prov-body">Every Rover Collective build ships with a physical Build Book: a bound document recording the vehicle's origin, every part replaced or preserved, and the reasoning behind each decision.</p>
+      <ul class="prov-list">
+        <li>
+          <span class="fi">📖</span>
+          <div class="ft"><strong>The Build Book</strong>Bound provenance document with vehicle history, sourcing origin, full parts log, and builder's notes — delivered with every truck.</div>
+        </li>
+        <li>
+          <span class="fi">📸</span>
+          <div class="ft"><strong>Weekly Build Photos</strong>You follow your truck from disassembly to test drive. Every stage photographed, captioned, and sent directly to you.</div>
+        </li>
+        <li>
+          <span class="fi">🔩</span>
+          <div class="ft"><strong>Parts Transparency</strong>Every replaced component documented. Every original piece preserved noted. You know exactly what you own.</div>
+        </li>
+        <li>
+          <span class="fi">🛣️</span>
+          <div class="ft"><strong>500-Mile Test Protocol</strong>Highway, traffic, off-road. No truck leaves without 500 documented test miles across every surface type.</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Build photo grid - real images -->
+    <div class="reveal rd2">
+      <div class="build-photos">
+        <!-- Ramble Rovers: Westminster D110 Wagon, wide landscape -->
+        <div class="bp wide">
+          <img src="https://static.wixstatic.com/media/5aece9_3a7cc4718c5b42888013777ded370882~mv2.jpg/v1/fill/w_980,h_980,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Ramble%20Rovers_edited.jpg" alt="Ramble Rovers Westminster D110" loading="lazy">
+          <div class="bp-src">Ramble Rovers</div>
+        </div>
+        <!-- Overland Projects: Illegal Engine Building article -->
+        <div class="bp">
+          <img src="https://overlandprojects.com/cdn/shop/articles/ILLEGAL_ENGINE_BUILDING_2048x2048.jpg?v=1738521223" alt="Overland Projects workshop" loading="lazy">
+          <div class="bp-src">Overland Projects</div>
+        </div>
+        <!-- Ramble Rovers: Horizon 90 soft top portrait -->
+        <div class="bp">
+          <img src="https://static.wixstatic.com/media/5aece9_2767bf218b514e099d37a5156173986c~mv2.jpg/v1/fill/w_980,h_1225,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Ramble%20Rovers.jpg" alt="Ramble Rovers Horizon D90" loading="lazy">
+          <div class="bp-src">Ramble Rovers</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDERS -->
+<section class="founders" id="founders">
+  <div class="founders-intro reveal">
+    <div class="section-label">The Founders</div>
+    <h2 class="section-title" style="color:var(--parchment)">Three obsessives.<br>One collective.</h2>
+    <p>The Rover Collective was built by people who couldn't stop thinking about these trucks. Each founder brings a discipline the others can't replicate. That's not a talking point — it's the whole strategy.</p>
+  </div>
+
+  <div class="founders-grid">
+    <div class="founder-card west reveal">
+      <div class="f-photo">
+        <!-- Danny's actual profile photo from Overland Projects -->
+        <img src="https://cdn.shopify.com/s/files/1/0072/3114/3983/files/PROFILE_PICTURE_1024x1024.jpg?v=1699048038" alt="Danny Blanton – Overland Projects" loading="lazy">
+        <div class="f-overlay"></div>
+      </div>
+      <div class="f-body">
+        <div class="f-tag">West Coast · Creative Director</div>
+        <div class="f-name">Danny<br>Blanton</div>
+        <div class="f-co">Overland Projects — California</div>
+        <p class="f-bio">Danny built Overland Projects on a single conviction: that a vintage vehicle should be more than reliable — it should inspire you. His Range Rover Classic work is the finest on the West Coast. He sets the aesthetic standard every Rover Collective build is measured against.</p>
+        <div class="f-tags">
+          <span class="f-tag-item">Range Rover Classic</span>
+          <span class="f-tag-item">Creative Direction</span>
+          <span class="f-tag-item">West Coast</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="founder-card east reveal rd1">
+      <div class="f-photo">
+        <!-- Ramble Rovers: D110 commission as Troy atmosphere -->
+        <img src="https://static.wixstatic.com/media/5aece9_d5de78bc39ac4a55b4d5b8742c693215~mv2.png/v1/fill/w_768,h_990,al_c,q_90,enc_avif,quality_auto/Ramble%20Rovers_JPG.png" alt="Ramble Rovers Defender" loading="lazy">
+        <div class="f-overlay"></div>
+      </div>
+      <div class="f-body">
+        <div class="f-tag">East Coast · Commercial Lead</div>
+        <div class="f-name">Troy</div>
+        <div class="f-co">Ramble Rovers — East Coast</div>
+        <p class="f-bio">Troy brings the commercial infrastructure that turns great builds into a great business. His Defender supply chain is among the deepest on the East Coast, and his network means the collective has demand before it has inventory.</p>
+        <div class="f-tags">
+          <span class="f-tag-item">Defender D90/D110</span>
+          <span class="f-tag-item">Supply Chain</span>
+          <span class="f-tag-item">East Coast</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="founder-card eu reveal rd2">
+      <div class="f-photo">
+        <!-- Ramble Rovers: Series III as EU/Spain atmosphere -->
+        <img src="https://static.wixstatic.com/media/5aece9_0c895e813380480b970b71ae11ade691~mv2.jpg/v1/crop/x_297,y_871,w_664,h_856/fill/w_664,h_856,al_c,q_85,enc_avif,quality_auto/Ramble%20Rovers.jpg" alt="Series Land Rover EU" loading="lazy">
+        <div class="f-overlay"></div>
+      </div>
+      <div class="f-body">
+        <div class="f-tag">Europe · Manufacturing Lead</div>
+        <div class="f-name">Andrés</div>
+        <div class="f-co">Independent — Baeza, Spain</div>
+        <p class="f-bio">Andrés spent years building vehicles for Commonwealth Classics, developing manufacturing capability and a sourcing network that gives the collective access to trucks that simply don't exist in the US market. He is the collective's unfair advantage.</p>
+        <div class="f-tags">
+          <span class="f-tag-item">EU Sourcing</span>
+          <span class="f-tag-item">Series I–III</span>
+          <span class="f-tag-item">Manufacturing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EUROPEAN DELIVERY -->
+<div class="eu-delivery" id="europe">
+  <div class="eu-inner">
+    <div class="eu-photo">
+      <!-- Ramble Rovers: Dust 90 soft top outdoors, portrait mood -->
+      <img src="https://static.wixstatic.com/media/5aece9_6e0cdeb02d41477fb6bf3540eae0d38b~mv2.jpeg/v1/fill/w_980,h_1459,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Ramble%20Rovers_jpg5.jpeg" alt="Defender outdoors – EU delivery" loading="lazy">
+      <div class="eu-photo-ov"></div>
+    </div>
+    <div class="eu-content">
+      <div class="section-label">European Delivery</div>
+      <h2 class="eu-title">Fly to Spain.<br>Drive it home.</h2>
+      <p class="eu-body">For builds originating in Andrés' Baeza workshop, we offer an optional European Delivery Experience. Fly to Spain, spend three days around the shop, see your truck completed, and drive through Andalusia before it ships home. This is not an upsell — it is what it should feel like to commission something that matters.</p>
+      <div class="eu-cards">
+        <div class="eu-card">
+          <span class="eu-icon">✈️</span>
+          <div>
+            <div class="eu-card-name">Arrival & Workshop Tour</div>
+            <div class="eu-card-desc">Day one in Spain. Meet Andrés, walk the floor, see your truck at final stage.</div>
+          </div>
+        </div>
+        <div class="eu-card">
+          <span class="eu-icon">🏔️</span>
+          <div>
+            <div class="eu-card-name">First Drive</div>
+            <div class="eu-card-desc">Two days on Andalusian roads designed to test everything the restoration was built for.</div>
+          </div>
+        </div>
+        <div class="eu-card">
+          <span class="eu-icon">📖</span>
+          <div>
+            <div class="eu-card-name">Build Book Handover</div>
+            <div class="eu-card-desc">Your bound provenance document presented in person. Keys in your hand.</div>
+          </div>
+        </div>
+        <div class="eu-card">
+          <span class="eu-icon">🚢</span>
+          <div>
+            <div class="eu-card-name">White-Glove Import</div>
+            <div class="eu-card-desc">We handle all documentation, customs, and US compliance. Ready to register and drive.</div>
+          </div>
+        </div>
+      </div>
+      <a href="#contact" class="btn-primary">Enquire About EU Delivery</a>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM GALLERY -->
+<div class="bottom-gallery">
+  <!-- Large: Ramble Rovers Heritage landscape -->
+  <div class="bg-cell">
+    <img src="https://static.wixstatic.com/media/5aece9_d4dedb50214a480da3ecc8e2ae7fc824~mv2.png/v1/fill/w_980,h_658,al_c,q_90,enc_avif,quality_auto/Ramble%20Rovers.png" alt="Ramble Rovers Heritage Collection" loading="lazy">
+    <div class="bg-label">Ramble Rovers · Heritage</div>
+  </div>
+  <!-- Ramble Rovers: Admiralty Blue landscape -->
+  <div class="bg-cell">
+    <img src="https://static.wixstatic.com/media/5aece9_7a56135333f544c1ab71b48e3a4a340f~mv2.jpg/v1/crop/x_0,y_30,w_1162,h_1498/fill/w_980,h_1263,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Ramble%20Rovers.jpg" alt="Ramble Rovers Admiralty Blue" loading="lazy">
+    <div class="bg-label">Ramble Rovers · Admiralty Blue</div>
+  </div>
+  <!-- Ramble Rovers: Dust 90 outdoors -->
+  <div class="bg-cell">
+    <img src="https://static.wixstatic.com/media/5aece9_b7b6b2ba259146d1af36d13017160aba~mv2.jpeg/v1/fill/w_980,h_1468,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Ramble%20Rovers.jpeg" alt="Ramble Rovers Dust D90" loading="lazy">
+    <div class="bg-label">Ramble Rovers · Dust D90</div>
+  </div>
+  <!-- Overland Projects: article photography -->
+  <div class="bg-cell">
+    <img src="https://overlandprojects.com/cdn/shop/articles/ILLEGAL_ENGINE_BUILDING_2048x2048.jpg?v=1738521223" alt="Overland Projects workshop" loading="lazy">
+    <div class="bg-label">Overland Projects · Workshop</div>
+  </div>
+  <!-- Ramble Rovers: Welsh D110 portrait -->
+  <div class="bg-cell">
+    <img src="https://static.wixstatic.com/media/5aece9_c13716cf5b274aae9db25034e851a219~mv2.png/v1/fill/w_980,h_1470,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Ramble%20Rovers.png" alt="Ramble Rovers Welsh D110" loading="lazy">
+    <div class="bg-label">Ramble Rovers · Welsh D110</div>
+  </div>
+</div>
+
+<!-- MEMBERSHIP -->
+<section class="membership" id="membership">
+  <div class="section-label">Membership</div>
+  <h2 class="section-title">The Collective<br>is more than a build.</h2>
+  <div class="mem-grid">
+    <div class="mem-card reveal">
+      <div class="mem-tier">Tier I</div>
+      <div class="mem-name">Correspondent</div>
+      <div class="mem-price">$0</div>
+      <div class="mem-period">With any completed build</div>
+      <ul class="mem-perks">
+        <li>Physical Build Book delivered with vehicle</li>
+        <li>Access to the owner community network</li>
+        <li>Annual condition check-in from build team</li>
+        <li>Service referral network across US and EU</li>
+        <li>Invite to annual drive event</li>
+      </ul>
+      <a href="#contact" class="mem-btn">Begin a Build</a>
+    </div>
+    <div class="mem-card feat reveal rd1">
+      <div class="mem-tier">Tier II · Recommended</div>
+      <div class="mem-name">Field Member</div>
+      <div class="mem-price">$1,800</div>
+      <div class="mem-period">Per year · Includes Correspondent</div>
+      <ul class="mem-perks">
+        <li>Priority access to sourced vehicles before public listing</li>
+        <li>Guaranteed build slot reservation (12-month horizon)</li>
+        <li>Dedicated build advisor — direct line, not a queue</li>
+        <li>Invitation to European sourcing trip with Andrés</li>
+        <li>Discounted parts procurement through supply chain</li>
+        <li>Annual drive event with hosted accommodations</li>
+      </ul>
+      <a href="#contact" class="mem-btn">Become a Field Member</a>
+    </div>
+    <div class="mem-card reveal rd2">
+      <div class="mem-tier">Tier III</div>
+      <div class="mem-name">Founding Member</div>
+      <div class="mem-price">$6,500</div>
+      <div class="mem-period">Per year · Limited to 12 seats</div>
+      <ul class="mem-perks">
+        <li>Everything in Field Member</li>
+        <li>Annual build consultation with all three founders</li>
+        <li>Name in the Build Book of every vehicle commissioned</li>
+        <li>European Delivery Experience included on EU builds</li>
+        <li>First access to limited-run collaborative builds</li>
+        <li>Quarterly state-of-the-collective briefing</li>
+      </ul>
+      <a href="#contact" class="mem-btn">Apply for Founding Status</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="contact-eye">Commission a Build</p>
+  <h2 class="contact-title">Tell us about the <em>truck</em> you've been thinking about.</h2>
+  <p class="contact-sub">Every build starts with a conversation. No configurator, no dropdown. A real exchange with the team that will actually build your vehicle.</p>
+  <div class="contact-form">
+    <input type="email" placeholder="Your email address">
+    <button type="button" onclick="handleSubmit(this)">Begin</button>
+  </div>
+  <p class="contact-note">We respond within 48 hours. All enquiries handled by a founder.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Rover <span>Collective</span></a>
+      <p class="footer-tag">Three specialists. One shared standard. Bespoke Land Rover restorations sourced across two continents, built to last a lifetime.</p>
+    </div>
+    <div>
+      <div class="fc-title">Platforms</div>
+      <ul class="fc-links">
+        <li><a href="#collection">Range Rover Classic</a></li>
+        <li><a href="#collection">Land Rover Defender</a></li>
+        <li><a href="#collection">European Exclusives</a></li>
+        <li><a href="#collection">Series Land Rovers</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fc-title">The Collective</div>
+      <ul class="fc-links">
+        <li><a href="#process">The Process</a></li>
+        <li><a href="#provenance">Provenance</a></li>
+        <li><a href="#europe">European Delivery</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#founders">Founders</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fc-title">Contact</div>
+      <ul class="fc-links">
+        <li><a href="#contact">Commission a Build</a></li>
+        <li><a href="#contact">Membership Enquiries</a></li>
+        <li><a href="#contact">European Delivery</a></li>
+        <li><a href="mailto:builds@rovercollective.com">builds@rovercollective.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Rover Collective. Not affiliated with Jaguar Land Rover. Images courtesy of Overland Projects, Ramble Rovers &amp; Commonwealth Classics.</span>
+    <span class="footer-locs">California · Virginia · Andalusia, Spain</span>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+  // Reveal on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // Form submit
+  function handleSubmit(btn) {
+    const input = btn.previousElementSibling;
+    const val = input.value.trim();
+    if (!val || !val.includes('@')) {
+      input.style.borderColor = 'rgba(155,74,42,0.6)';
+      input.placeholder = 'Please enter a valid email';
+      setTimeout(() => { input.style.borderColor = ''; input.placeholder = 'Your email address'; }, 2500);
+      return;
+    }
+    btn.textContent = 'Sent ✓';
+    btn.style.background = 'var(--sage)';
+    input.value = '';
+    input.placeholder = "We'll be in touch within 48 hours";
+    setTimeout(() => { btn.textContent = 'Begin'; btn.style.background = ''; input.placeholder = 'Your email address'; }, 4000);
+  }
+</script>
+</body>
+</html>
